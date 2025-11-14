@@ -1,0 +1,26 @@
+const {
+  defineConfig
+} = require("cypress");
+
+module.exports = defineConfig({
+  e2e: {
+    baseUrl: 'http://localhost:3000/',
+    env: {
+      viewVersion: "notebook", // по умолчанию ноутбук
+    },
+    setupNodeEvents(on, config) {
+      const VIEWPORTS = {
+        mobile: { width: 375, height: 667 },
+        notebook: { width: 1280, height: 720 }
+      };
+      
+      const viewVersion = config.env.viewVersion || "notebook";
+      const viewport = VIEWPORTS[viewVersion] || VIEWPORTS.notebook;
+      
+      config.viewportWidth = viewport.width;
+      config.viewportHeight = viewport.height;
+      
+      return config;
+    },
+  },
+});

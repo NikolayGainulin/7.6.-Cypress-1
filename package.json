@@ -1,0 +1,22 @@
+{
+  "name": "7.6.cypress-1",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "NikolayGainulin",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cypress:run:notebook": "cypress run",
+    "cypress:run:mobile": "cypress run --env viewVersion=mobile",
+    "test_chrome_headed": "cypress run --headed --browser chrome",
+    "test_chrome_headless": "cypress run --headless --browser chrome",
+    "test_firefox_headed": "cypress run --headed --browser firefox",
+    "test_firefox_headless": "cypress run --headless --browser firefox"
+  },
+  "dependencies": {
+    "cypress": "^15.6.0"
+  }
+}
